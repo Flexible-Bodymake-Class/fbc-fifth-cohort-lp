@@ -1,0 +1,61 @@
+
+/* Shared typography and palette for the fifth cohort preview. */
+:root {
+  --jp:'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',YuGothic,Meiryo,sans-serif;
+  --sans:var(--jp);
+  --serif:var(--jp);
+}
+body[data-design="03_founder"] {
+  --proof-ink:var(--ink);
+  --proof-paper:var(--cream);
+  --proof-line:var(--line);
+  font-family:var(--jp);
+  color:var(--ink);
+}
+body[data-design="03_founder"] :is(h1,h2,h3,h4,button,summary,.signature strong,.photo-note strong,.price strong) {
+  font-family:var(--jp);
+}
+body[data-design="03_founder"] main section:not(#story) h2 {
+  font-family:var(--jp);
+  font-size:clamp(28px,3.1vw,42px);
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.02em;
+  text-wrap:balance;
+  word-break:auto-phrase;
+}
+body[data-design="03_founder"] main h3 {font-weight:700;line-height:1.55}
+body[data-design="03_founder"] main section:not(#story) :is(.proof-lead,.lesson-detail p,.format-row p,.audience p:not([class]),.path-step p,.method-lead,.offer-description,.book-lead,.faq details p) {
+  font-family:var(--jp);
+  font-size:16px;
+  line-height:1.95;
+  letter-spacing:.03em;
+}
+body[data-design="03_founder"] :is(.proof-kicker,.revision-kicker,.section-label) {
+  font-family:var(--jp);
+  font-weight:500;
+  letter-spacing:.1em;
+}
+body[data-design="03_founder"] :is(.proof-section,.revision-stories,.audience,.faq) {
+  background-color:var(--cream);
+  color:var(--ink);
+}
+body[data-design="03_founder"] :is(.proof-section,.revision-stories,.audience,.faq) h2 {color:var(--ink)}
+body[data-design="03_founder"] :is(.proof-note,.path-foot,.preview-footer) {color:var(--quiet)}
+@media(max-width:760px){
+  body[data-design="03_founder"] main section:not(#story) h2 {font-size:clamp(25px,7.2vw,32px)}
+}
+
+/* Readable recruitment copy, with phrase boundaries supplied in the HTML. */
+body[data-design="03_founder"] {word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+body[data-design="03_founder"] main :is(p,li,summary,figcaption,small),body[data-design="03_founder"] #story .intro-text p {font-size:max(18px,1.125rem);line-height:1.85;word-break:keep-all}
+body[data-design="03_founder"] main :is(.proof-note,.path-foot,.fine,small,figcaption,.section-label,.proof-kicker,.category,.vision-by,.book-status) {font-size:16px!important;line-height:1.65}
+body[data-design="03_founder"] main section:not(#story) :is(.proof-lead,.lesson-detail p,.format-row p,.audience p:not([class]),.path-step p,.method-lead,.offer-description,.book-lead,.faq details p) {font-size:19px;word-break:keep-all}
+body[data-design="03_founder"] :is(.button,.nav a,.faq summary){font-size:18px}
+body[data-design="03_founder"] :is(.button,.story-link){min-height:44px}
+body[data-design="03_founder"] .instructor-list strong {font-size:15px}
+body[data-design="03_founder"] #book .proof-inner{max-width:960px;margin-inline:auto}
+body[data-design="03_founder"] #book .book-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,72px);align-items:center}
+body[data-design="03_founder"] #book .book-cover{width:100%;max-width:360px;justify-self:center}
+body[data-design="03_founder"] #book .book-body{max-width:none}
+@media(max-width:760px){body[data-design="03_founder"] #book .book-grid{grid-template-columns:minmax(0,1fr)}body[data-design="03_founder"] #book .book-cover{max-width:235px}}
