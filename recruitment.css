@@ -59,3 +59,11 @@ body[data-design="03_founder"] #book .book-grid{grid-template-columns:minmax(0,.
 body[data-design="03_founder"] #book .book-cover{width:100%;max-width:360px;justify-self:center}
 body[data-design="03_founder"] #book .book-body{max-width:none}
 @media(max-width:760px){body[data-design="03_founder"] #book .book-grid{grid-template-columns:minmax(0,1fr)}body[data-design="03_founder"] #book .book-cover{max-width:235px}}
+
+@media (max-width:760px){
+  .header .brand-mark{flex:none;white-space:nowrap}
+  .header .brand{gap:8px}
+}
+@media (max-width:360px){
+  .header .brand-name{display:none}
+}
