@@ -99,13 +99,36 @@ body[data-design="03_founder"] #book .book-body{max-width:none}
 #plan .include li { font-size: clamp(20px, 2vw, 24px); line-height: 1.75; }
 #plan .include .plan-note { font-size: 18px !important; }
 
-#plan .admission strong { font-size: clamp(22px, 2.3vw, 30px); }
-#plan .admission .admission-date { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.6; }
 @media (max-width: 860px) {
   #plan .plan-cards { grid-auto-rows: auto; }
 }
 
-@media (min-width: 861px) {
-  #plan .admission { width: fit-content; max-width: 100%; }
-  #plan .admission .admission-date { max-width: none; white-space: nowrap; }
+#plan .admission { width: 100%; max-width: none; }
+#plan .deadline-card { padding: clamp(20px, 3vw, 40px); }
+#plan .deadline-label, #plan .deadline-note { color: var(--quiet); }
+#plan .deadline-label { font-size: 16px; letter-spacing: .08em; }
+#plan .deadline-heading { margin: 4px 0 20px; font-size: clamp(28px, 4vw, 48px); line-height: 1.4; font-weight: 700; }
+#plan .deadline-days { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0; }
+#plan .deadline-days li {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 auto;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  color: var(--ink); font-size: clamp(20px, 2vw, 26px); line-height: 1.5; white-space: nowrap;
 }
+#plan .day-status, #plan .day-final { font-size: 16px; }
+@media (max-width: 600px) {
+  #plan .deadline-days { gap: 8px; }
+  #plan .deadline-days li { flex-basis: 100%; justify-content: flex-start; }
+  #plan .day-date { margin-inline-end: auto; }
+}
+#plan .deadline-days [data-state="closed"] { color: var(--quiet); }
+#plan .deadline-days [data-state="closed"] .day-date { text-decoration: line-through 1px var(--proof-line); }
+#plan .deadline-days [data-state="today"] { border: 2px solid var(--ink); font-weight: 700; }
+#plan .deadline-days [data-final]:not([data-state="closed"]) {
+  --deadline-red: darkred;
+  background: color-mix(in srgb, var(--deadline-red) 8%, var(--cream)); color: var(--deadline-red); font-weight: 700;
+}
+#plan .deadline-days [data-state="today"] .day-status {
+  padding-inline: 4px; border-radius: .3em; background: var(--ink); color: var(--cream);
+}
+#plan .day-status:empty, #plan [data-state="closed"] .day-final { display: none; }
+#plan .deadline-note { margin-top: 18px; font-size: 16px; }
