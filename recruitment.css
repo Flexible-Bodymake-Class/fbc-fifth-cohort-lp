@@ -84,7 +84,7 @@ body[data-design="03_founder"] #book .book-body{max-width:none}
 #plan .include li { display: block; position: relative; padding-inline-start: 1.6em; }
 #plan .include li::before { position: absolute; left: 0; }
 #plan .plan-note { display: block; color: var(--quiet); font-size: 16px; font-weight: 400; line-height: 1.75; }
-#plan .plan-policy { max-width: 48em; margin-bottom: 20px; }
+#plan .plan-policy { margin-bottom: 20px; }
 #plan .plan-policy ul { list-style: disc; padding-inline-start: 1.5em; }
 #plan .plan-policy li { margin-top: 4px; }
 @media (max-width: 860px) {
