@@ -49,7 +49,7 @@ body[data-design="03_founder"] :is(.proof-note,.path-foot,.preview-footer) {colo
 /* Readable recruitment copy, with phrase boundaries supplied in the HTML. */
 body[data-design="03_founder"] {word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 body[data-design="03_founder"] main :is(p,li,summary,figcaption,small),body[data-design="03_founder"] #story .intro-text p {font-size:max(18px,1.125rem);line-height:1.85;word-break:keep-all}
-body[data-design="03_founder"] main :is(.proof-note,.path-foot,.fine,small,figcaption,.section-label,.proof-kicker,.category,.vision-by,.book-status) {font-size:16px!important;line-height:1.65}
+body[data-design="03_founder"] main :is(.proof-note,.path-foot,.fine,small,figcaption:not(.photo-note),.section-label,.proof-kicker,.category,.vision-by,.book-status) {font-size:16px!important;line-height:1.65}
 body[data-design="03_founder"] main section:not(#story) :is(.proof-lead,.lesson-detail p,.format-row p,.audience p:not([class]),.path-step p,.method-lead,.offer-description,.book-lead,.faq details p) {font-size:19px;word-break:keep-all}
 body[data-design="03_founder"] :is(.button,.nav a,.faq summary){font-size:18px}
 body[data-design="03_founder"] :is(.button,.story-link){min-height:44px}
@@ -62,10 +62,38 @@ body[data-design="03_founder"] #book .book-body{max-width:none}
 
 @media (max-width:760px){
   .header .brand-mark{flex:none;white-space:nowrap}
-  .header .brand{gap:8px}
+  .header{padding-inline:clamp(14px,4.5vw,22px);gap:16px}
+  .header .brand{flex:none;gap:8px}
+  .header .nav{flex:none;gap:clamp(12px,4vw,20px)}
+  body[data-design="03_founder"] .header .nav a{
+    font-size:clamp(14px,3.9vw,18px);
+    line-height:1.4;
+    letter-spacing:.02em;
+    white-space:nowrap;
+    min-height:44px;
+  }
 }
 @media (max-width:360px){
   .header .brand-name{display:none}
+}
+
+body[data-design="03_founder"] main .hero-figure .photo-note {
+  display: block;
+  inset: 32px auto auto 36px;
+  z-index: 1;
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: .05em;
+}
+.hero-figure .photo-note strong { font-style: italic; }
+@media (max-width: 760px) {
+  body[data-design="03_founder"] main .hero-figure .photo-note {
+    inset: clamp(16px, 5vw, 28px) auto auto clamp(20px, 6vw, 32px);
+    font-size: 12px;
+  }
+  .hero-figure .photo-note strong { font-size: 21px; }
 }
 
 #plan .offer-grid { display: block; }
